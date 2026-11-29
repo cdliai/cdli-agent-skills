@@ -25,15 +25,19 @@ Claude Code personal skills:
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -R cdli-agent-skills/*/ ~/.claude/skills/
+for d in cdli-agent-skills/*/; do cp -R "${d%/}" ~/.claude/skills/; done
 ```
 
 Codex and other local agents:
 
 ```bash
 mkdir -p ~/.codex/skills
-cp -R cdli-agent-skills/*/ ~/.codex/skills/
+for d in cdli-agent-skills/*/; do cp -R "${d%/}" ~/.codex/skills/; done
 ```
+
+> The trailing slash is stripped on purpose: with macOS (BSD) `cp`, `cp -R dir/ dest/`
+> copies the *contents* of `dir`, so every `SKILL.md` would land directly in `dest/`
+> and overwrite the previous one.
 
 Folder shape:
 
